@@ -1,0 +1,23 @@
+REQUIRED SCREEN RECORDING — 45 TO 60 SECOND FLOW
+
+Do this only after the project is running at http://127.0.0.1:8000/
+
+1. Start recording your screen.
+2. Show the Terminal briefly with: python3 manage.py runserver
+3. Open the Home page.
+4. Click MEN.
+5. Click VIEW PRODUCT on one product.
+6. Click the BEWAKOOF logo/name to return Home.
+7. Click WOMEN and open one product.
+8. Click LOGIN.
+9. Click Create an account.
+10. Create a demo account.
+11. Login using the new account.
+12. Show that the header says "Hi, <username>" and displays LOGOUT.
+13. Click LOGOUT.
+14. Stop recording.
+
+Suggested filename:
+Bewakoof_Django_Project_Demo.mp4
+
+Do not fake this recording. It should show the actual local Django project working.

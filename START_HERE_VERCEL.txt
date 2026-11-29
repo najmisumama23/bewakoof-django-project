@@ -1,0 +1,14 @@
+FINAL PUBLIC DEPLOYMENT — DO THIS
+=================================
+
+You do NOT need to run localhost for the final URL.
+
+1. Read VERCEL_DEPLOY_GUIDE.txt
+2. Put this complete folder into a GitHub repository.
+3. Import that repository at https://vercel.com/new
+4. Add DJANGO_SECRET_KEY in Vercel Environment Variables.
+5. Connect a PostgreSQL database (recommended: Neon through Vercel Marketplace/Storage) so DATABASE_URL is available.
+6. Redeploy.
+7. Submit the resulting https://<project>.vercel.app URL.
+
+The project is already configured for Django detection, static collection, PostgreSQL, migrations, and Vercel hosts.

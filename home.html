@@ -1,0 +1,57 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block title %}Bewakoof | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">NEW SEASON / STREETWEAR EDIT</span>
+    <h1>WEAR YOUR<br>MOOD.</h1>
+    <p>Oversized fits, everyday comfort and unapologetic style—built for campus, city and everything in between.</p>
+    <div class="hero-actions"><a class="dark-btn" href="{% url 'men' %}">SHOP MEN</a><a class="light-btn" href="{% url 'women' %}">SHOP WOMEN</a></div>
+  </div>
+  <div class="hero-art">
+    <div class="hero-card card-one">OVERSIZED<br>ESSENTIALS</div>
+    <div class="hero-card card-two">NEW<br>DROPS</div>
+    <div class="hero-circle">BE<br>YOU</div>
+  </div>
+</section>
+
+<section class="category-strip section-pad">
+  <div class="section-head"><div><span class="eyebrow">SHOP BY MOOD</span><h2>TRENDING CATEGORIES</h2></div></div>
+  <div class="category-grid">
+    <a href="{% url 'men' %}" class="category-card"><span>01</span><strong>OVERSIZED TEES</strong><small>Men</small></a>
+    <a href="{% url 'women' %}" class="category-card"><span>02</span><strong>WOMEN'S TEES</strong><small>Women</small></a>
+    <a href="{% url 'men' %}" class="category-card"><span>03</span><strong>HOODIES</strong><small>Street layers</small></a>
+    <a href="{% url 'women' %}" class="category-card"><span>04</span><strong>JOGGERS</strong><small>Everyday comfort</small></a>
+  </div>
+</section>
+
+<section class="section-pad product-section">
+  <div class="section-head"><div><span class="eyebrow">JUST LANDED</span><h2>MEN'S NEW DROPS</h2></div><a href="{% url 'men' %}">VIEW ALL →</a></div>
+  <div class="product-grid">
+    {% for product in featured %}
+      {% include 'store/product_card.html' %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="promo-band">
+  <div><span>MEMBERS GET MORE</span><h2>Sign up. Log in. Shop smarter.</h2><p>Real Django authentication is enabled in this project.</p></div>
+  {% if not user.is_authenticated %}<a class="yellow-btn" href="{% url 'signup' %}">CREATE ACCOUNT</a>{% endif %}
+</section>
+
+<section class="section-pad product-section">
+  <div class="section-head"><div><span class="eyebrow">FRESH PICKS</span><h2>WOMEN'S EDIT</h2></div><a href="{% url 'women' %}">VIEW ALL →</a></div>
+  <div class="product-grid">
+    {% for product in women_featured %}
+      {% include 'store/product_card.html' %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="benefits section-pad">
+  <div><b>01</b><h3>Fresh Drops</h3><p>Simple product collections designed for the project theme.</p></div>
+  <div><b>02</b><h3>Secure Login</h3><p>Django authentication with hashed passwords.</p></div>
+  <div><b>03</b><h3>Connected Pages</h3><p>Every major section is linked through named Django URLs.</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,69 @@
+BEWAKOOF DJANGO PROJECT — DEPLOY TO VERCEL
+==========================================
+
+This version is prepared for a PUBLIC Vercel deployment. You do not need to use localhost for your final submission URL.
+
+IMPORTANT
+---------
+For real Django Sign Up / Login on Vercel, use a persistent PostgreSQL database.
+SQLite is only the local fallback because Vercel's serverless filesystem is not a durable database.
+
+FASTEST DEPLOYMENT (Vercel Dashboard + GitHub)
+----------------------------------------------
+1. Create a new GitHub repository (example: bewakoof-django-project).
+2. Upload ALL files from this folder to the repository root.
+   manage.py must be visible at the repository root.
+3. Go to https://vercel.com/new
+4. Import the GitHub repository.
+5. Vercel should automatically detect Django/Python. Do NOT select a frontend framework manually.
+6. Before/after first deployment, add these Environment Variables in Vercel:
+
+   DJANGO_SECRET_KEY = a long random secret value
+
+7. Add a PostgreSQL database from the Vercel Marketplace/Storage integration (Neon is suitable).
+   Ensure the project receives:
+
+   DATABASE_URL
+   DATABASE_URL_UNPOOLED   (when provided by the database integration)
+
+8. Redeploy after the database/environment variables are connected.
+9. The included pyproject.toml runs Django migrations during the build.
+10. Open the generated URL, for example:
+
+   https://your-project-name.vercel.app/
+
+11. Test:
+   Home -> Men -> Product Detail
+   Home -> Women
+   About
+   Sign Up -> Login -> Logout
+
+VERCEL CLI ALTERNATIVE
+----------------------
+From this project folder:
+
+npm install -g vercel
+vercel login
+vercel
+
+For a production URL:
+
+vercel --prod
+
+You still need to add DJANGO_SECRET_KEY and a persistent DATABASE_URL for real authentication.
+
+DO NOT COMMIT
+-------------
+- venv/
+- .vercel/
+- .env
+- real passwords or secret keys
+
+WHY THESE EXTRA FILES EXIST
+---------------------------
+.python-version  -> pins Python 3.13
+pyproject.toml   -> tells Vercel the Django WSGI entrypoint and runs migrations
+requirements.txt-> Django + PostgreSQL database packages
+settings.py      -> accepts *.vercel.app, collects static files, reads DATABASE_URL
+
+If Vercel reports a database error, first confirm DATABASE_URL is present in Project -> Settings -> Environment Variables, then redeploy.

@@ -1,0 +1,5 @@
+{% extends 'store/base.html' %}
+{% block title %}Bewakoof | Login{% endblock %}
+{% block content %}
+<section class="auth-page"><div class="auth-side"><span class="eyebrow">WELCOME BACK</span><h1>YOUR FITS<br>ARE WAITING.</h1><p>Login to continue your Bewakoof-inspired shopping experience.</p></div><div class="auth-card"><h2>Login</h2><p>Enter your account details.</p><form method="POST">{% csrf_token %}<label>Username</label><input type="text" name="username" required placeholder="Enter username"><label>Password</label><input type="password" name="password" required placeholder="Enter password"><button class="dark-btn full" type="submit">LOGIN</button></form><div class="auth-switch">New here? <a href="{% url 'signup' %}">Create an account</a></div><a class="back-home" href="{% url 'home' %}">← Back to Home</a></div></section>
+{% endblock %}

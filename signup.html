@@ -1,0 +1,5 @@
+{% extends 'store/base.html' %}
+{% block title %}Bewakoof | Sign Up{% endblock %}
+{% block content %}
+<section class="auth-page"><div class="auth-side alt"><span class="eyebrow">JOIN THE CLUB</span><h1>CREATE YOUR<br>ACCOUNT.</h1><p>Django securely hashes your password before storing it.</p></div><div class="auth-card"><h2>Sign Up</h2><p>Create a new account.</p><form method="POST">{% csrf_token %}<label>Username</label><input type="text" name="username" required placeholder="Choose username"><label>Email</label><input type="email" name="email" required placeholder="you@example.com"><label>Password</label><input type="password" name="password" required placeholder="Create password"><label>Confirm Password</label><input type="password" name="confirm_password" required placeholder="Repeat password"><button class="dark-btn full" type="submit">CREATE ACCOUNT</button></form><div class="auth-switch">Already registered? <a href="{% url 'login' %}">Login</a></div><a class="back-home" href="{% url 'home' %}">← Back to Home</a></div></section>
+{% endblock %}

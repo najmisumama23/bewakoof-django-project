@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Bewakoof{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body>
+  <div class="top-strip">Free shipping on orders above ₹999 · Easy returns · Made for everyday India</div>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}">BEWAKOOF®</a>
+    <nav class="main-nav">
+      <a href="{% url 'men' %}">MEN</a>
+      <a href="{% url 'women' %}">WOMEN</a>
+      <a href="{% url 'about' %}">ABOUT</a>
+    </nav>
+    <div class="header-actions">
+      {% if user.is_authenticated %}
+        <span class="hello">Hi, {{ user.username }}</span>
+        <a class="outline-btn" href="{% url 'logout' %}">LOGOUT</a>
+      {% else %}
+        <a href="{% url 'login' %}">LOGIN</a>
+        <a class="dark-btn small" href="{% url 'signup' %}">SIGN UP</a>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="message-wrap">
+      {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div>
+      <div class="footer-brand">BEWAKOOF®</div>
+      <p>A Django mini-project inspired by the structure of Bewakoof.com for academic use.</p>
+    </div>
+    <div>
+      <h4>SHOP</h4>
+      <a href="{% url 'men' %}">Men</a>
+      <a href="{% url 'women' %}">Women</a>
+    </div>
+    <div>
+      <h4>INFO</h4>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'home' %}">Home</a>
+    </div>
+    <div>
+      <h4>ACCOUNT</h4>
+      {% if user.is_authenticated %}<a href="{% url 'logout' %}">Logout</a>{% else %}<a href="{% url 'login' %}">Login</a><a href="{% url 'signup' %}">Sign Up</a>{% endif %}
+    </div>
+    <div class="footer-bottom">© 2026 Bewakoof Django Mini Project · Educational demonstration only</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{% load static %}
+<article class="product-card">
+  <a class="product-image" href="{% url 'product_detail' product.id %}"><img src="{% static product.image %}" alt="{{ product.name }}"><span class="tag">{{ product.tag }}</span></a>
+  <div class="product-info"><h3>{{ product.name }}</h3><div class="price-row"><strong>₹{{ product.price }}</strong><del>₹{{ product.mrp }}</del><span>{{ product.discount }}% OFF</span></div><a class="product-link" href="{% url 'product_detail' product.id %}">VIEW PRODUCT →</a></div>
+</article>

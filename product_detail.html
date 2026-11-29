@@ -1,0 +1,9 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block title %}Bewakoof | {{ product.name }}{% endblock %}
+{% block content %}
+<section class="product-detail section-pad">
+  <div class="detail-image"><img src="{% static product.image %}" alt="{{ product.name }}"></div>
+  <div class="detail-copy"><span class="eyebrow">{{ product.category }} / {{ product.tag }}</span><h1>{{ product.name }}</h1><div class="detail-price"><strong>₹{{ product.price }}</strong><del>₹{{ product.mrp }}</del><span>{{ product.discount }}% OFF</span></div><p class="tax">Inclusive of all taxes</p><hr><h4>SELECT SIZE</h4><div class="sizes"><button>S</button><button>M</button><button>L</button><button>XL</button></div><a class="dark-btn full" href="{% url 'login' %}">ADD TO BAG</a><div class="detail-note"><h4>PRODUCT STORY</h4><p>{{ product.description }}</p><p>This academic demo focuses on Django navigation, templates and authentication; checkout is intentionally outside scope.</p></div></div>
+</section>
+{% endblock %}

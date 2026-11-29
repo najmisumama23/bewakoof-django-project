@@ -1,0 +1,27 @@
+START HERE — BEWAKOOF DJANGO PROJECT
+
+On your Mac:
+
+1. Unzip the project.
+2. Open Terminal.
+3. Type: cd 
+   Then drag the Bewakoof_Django_Project folder into Terminal and press Enter.
+4. Run these commands one by one:
+
+python3 -m venv venv
+source venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 manage.py migrate
+python3 manage.py runserver
+
+5. Open this in Safari/Chrome:
+http://127.0.0.1:8000/
+
+6. Test Signup → Login → Logout.
+7. Follow SCREEN_RECORDING_GUIDE.txt.
+
+IMPORTANT:
+- Do not open the HTML template files directly. Use Django runserver.
+- The root URL must be http://127.0.0.1:8000/
+- If port 8000 is already in use, run: python3 manage.py runserver 8001
+  Then open http://127.0.0.1:8001/

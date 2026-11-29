@@ -1,0 +1,18 @@
+BEWAKOOF DJANGO MINI PROJECT — FINAL CHECKLIST
+
+[ ] Run: python3 -m pip install -r requirements.txt
+[ ] Run: python3 manage.py migrate
+[ ] Run: python3 manage.py runserver
+[ ] Confirm Home opens at http://127.0.0.1:8000/
+[ ] Click Men
+[ ] Click Women
+[ ] Open a Product Detail page
+[ ] Open About
+[ ] Create a new account on Sign Up
+[ ] Login with the account
+[ ] Confirm header shows logged-in username
+[ ] Logout
+[ ] Confirm CSS/images load
+[ ] Record the screen demo using SCREEN_RECORDING_GUIDE.txt
+[ ] Fill Student Name / Roll Number / Section in PROJECT_REPORT.md if required
+[ ] Submit the complete project folder/ZIP as instructed by faculty

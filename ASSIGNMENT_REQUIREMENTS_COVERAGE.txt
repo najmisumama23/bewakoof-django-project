@@ -1,0 +1,43 @@
+ASSIGNMENT REQUIREMENTS COVERAGE
+
+Requirement: Minimum three connected content pages
+Implemented: Home, Men, Women, Product Detail, About
+
+Requirement: Login and Sign Up pages
+Implemented: /login/ and /signup/
+
+Requirement: Home at root URL
+Implemented: /
+
+Requirement: Working navigation
+Implemented: named Django URL patterns and {% url %} template tags
+
+Requirement: At least one content page links to another
+Implemented: Men/Women product cards → Product Detail
+
+Requirement: Shared header and footer
+Implemented: store/templates/store/base.html with template inheritance
+
+Requirement: Static files
+Implemented: store/static/store/css and store/static/store/images
+
+Requirement: POST + CSRF
+Implemented: Login and Sign Up forms
+
+Requirement: Server-side validation
+Implemented: required fields, matching passwords, duplicate username/email and credential validation
+
+Requirement: Safe password handling
+Implemented: Django built-in User model + create_user() password hashing
+
+Requirement: Responsive UI
+Implemented: CSS breakpoints for desktop, tablet and mobile
+
+Requirement: README/report
+Implemented: README.md, PROJECT_REPORT.md and Bewakoof_Project_Report.docx
+
+Requirement: Screenshots
+Implemented: submission_screenshots/
+
+Requirement: Short screen recording
+Action required on student's machine: follow SCREEN_RECORDING_GUIDE.txt after running the actual Django server.
